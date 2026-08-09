@@ -8,7 +8,7 @@ const ArticleNeutralizer = ({ articleText }) => {
   const handleNeutralize = async () => {
     setLoading(true);
     try {
-      const res = await fetch('http://localhost:8000/api/neutralize', {
+      const res = await fetch('https://narrativegraph-api.onrender.com/api/neutralize', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ text: articleText || "Sample article text..." })
@@ -32,7 +32,7 @@ const ArticleNeutralizer = ({ articleText }) => {
         <p className="text-sm text-textMuted max-w-md mb-6">
           Use AI to strip away emotional adjectives, partisan framing, and sensationalism to reveal the objective facts underneath.
         </p>
-        <button 
+        <button
           onClick={handleNeutralize}
           disabled={loading}
           className="bg-primary hover:bg-primary/90 text-white px-6 py-2.5 rounded-lg font-medium transition-colors flex items-center gap-2 disabled:opacity-70"
@@ -72,7 +72,7 @@ const ArticleNeutralizer = ({ articleText }) => {
           <div className="flex items-center gap-2 text-xs font-bold text-primary uppercase">
             <Wand2 className="w-4 h-4" /> AI Neutralized Version
           </div>
-          <button 
+          <button
             onClick={() => {
               navigator.clipboard.writeText(neutralizedData.neutral_text);
               import('react-hot-toast').then(({ toast }) => toast.success("Neutralized text copied to clipboard!"));

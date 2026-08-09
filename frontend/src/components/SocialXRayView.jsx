@@ -14,7 +14,7 @@ const SocialXRayView = () => {
   const [file, setFile] = useState(null);
   const [preview, setPreview] = useState(null);
   const [textInput, setTextInput] = useState('');
-  
+
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [result, setResult] = useState(null);
@@ -55,14 +55,14 @@ const SocialXRayView = () => {
         }
       }
 
-      const res = await fetch('http://localhost:8000/api/analyze-social', {
+      const res = await fetch('https://narrativegraph-api.onrender.com/api/analyze-social', {
         method: 'POST',
         body: formData, // Fetch automatically sets multipart/form-data with boundary
       });
-      
+
       const data = await res.json();
       if (!res.ok) throw new Error(data.detail || 'Audit failed');
-      
+
       setResult(data);
       import('react-hot-toast').then(({ toast }) => toast.success("Viral claim audited successfully!"));
     } catch (err) {
@@ -76,7 +76,7 @@ const SocialXRayView = () => {
 
   return (
     <div className="space-y-6 animate-in fade-in duration-500 pb-10">
-      
+
       <div className="flex flex-col md:flex-row gap-6">
         {/* Input Section */}
         <div className="flex-1 space-y-6">
@@ -87,13 +87,13 @@ const SocialXRayView = () => {
             </p>
 
             <div className="flex bg-surface p-1 rounded-lg border border-border mb-6 w-fit">
-              <button 
+              <button
                 onClick={() => setActiveTab('image')}
                 className={cn("px-4 py-2 text-sm font-medium rounded-md transition-colors", activeTab === 'image' ? 'bg-primary text-white shadow-sm' : 'text-textMuted hover:text-textMain hover:bg-background')}
               >
                 📷 Upload Screenshot
               </button>
-              <button 
+              <button
                 onClick={() => setActiveTab('text')}
                 className={cn("px-4 py-2 text-sm font-medium rounded-md transition-colors", activeTab === 'text' ? 'bg-primary text-white shadow-sm' : 'text-textMuted hover:text-textMain hover:bg-background')}
               >
@@ -105,7 +105,7 @@ const SocialXRayView = () => {
               {activeTab === 'image' ? (
                 <div className="mb-6">
                   {!preview ? (
-                    <label 
+                    <label
                       onDragOver={(e) => {
                         e.preventDefault();
                         e.stopPropagation();
@@ -162,7 +162,7 @@ const SocialXRayView = () => {
               ) : (
                 <div className="mb-6 relative">
                   <LinkIcon className="absolute left-3 top-3 text-textMuted w-5 h-5" />
-                  <textarea 
+                  <textarea
                     value={textInput}
                     onChange={(e) => setTextInput(e.target.value)}
                     placeholder="Paste a viral YouTube/Twitter URL or drop in the raw WhatsApp forwarded text here..."
@@ -172,8 +172,8 @@ const SocialXRayView = () => {
                 </div>
               )}
 
-              <button 
-                type="submit" 
+              <button
+                type="submit"
                 disabled={loading || (activeTab === 'image' && !file) || (activeTab === 'text' && !textInput)}
                 className="w-full bg-primary hover:bg-primary/90 text-white px-6 py-3 rounded-lg font-bold transition-colors flex justify-center items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
               >
@@ -188,13 +188,13 @@ const SocialXRayView = () => {
           </div>
 
           {error && (
-             <div className="bg-danger/10 border border-danger/30 text-danger p-4 rounded-lg flex items-start gap-3">
-               <AlertTriangle className="w-5 h-5 flex-shrink-0 mt-0.5" />
-               <div>
-                 <h4 className="font-bold">Analysis Error</h4>
-                 <p className="text-sm opacity-90">{error}</p>
-               </div>
-             </div>
+            <div className="bg-danger/10 border border-danger/30 text-danger p-4 rounded-lg flex items-start gap-3">
+              <AlertTriangle className="w-5 h-5 flex-shrink-0 mt-0.5" />
+              <div>
+                <h4 className="font-bold">Analysis Error</h4>
+                <p className="text-sm opacity-90">{error}</p>
+              </div>
+            </div>
           )}
         </div>
 
@@ -202,13 +202,13 @@ const SocialXRayView = () => {
         <div className="flex-1">
           {result ? (
             <div className="glass-panel overflow-hidden border border-border/50 shadow-xl shadow-black/20">
-              
+
               {/* Header Badge */}
               <div className={cn(
                 "p-4 text-center border-b border-white/10",
-                result.verdict === 'TRUE' ? 'bg-success/20' : 
-                result.verdict === 'FALSE' ? 'bg-danger/20' : 
-                result.verdict === 'MISLEADING' ? 'bg-accent/20' : 'bg-surface'
+                result.verdict === 'TRUE' ? 'bg-success/20' :
+                  result.verdict === 'FALSE' ? 'bg-danger/20' :
+                    result.verdict === 'MISLEADING' ? 'bg-accent/20' : 'bg-surface'
               )}>
                 <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-black/30 backdrop-blur-sm border border-white/10">
                   {result.verdict === 'TRUE' && <CheckCircle className="w-4 h-4 text-success" />}
@@ -216,9 +216,9 @@ const SocialXRayView = () => {
                   {(result.verdict === 'MISLEADING' || result.verdict === 'UNVERIFIED') && <AlertTriangle className={result.verdict === 'MISLEADING' ? 'text-accent w-4 h-4' : 'text-textMuted w-4 h-4'} />}
                   <span className={cn(
                     "font-bold uppercase tracking-widest text-sm",
-                    result.verdict === 'TRUE' ? 'text-success' : 
-                    result.verdict === 'FALSE' ? 'text-danger' : 
-                    result.verdict === 'MISLEADING' ? 'text-accent' : 'text-textMuted'
+                    result.verdict === 'TRUE' ? 'text-success' :
+                      result.verdict === 'FALSE' ? 'text-danger' :
+                        result.verdict === 'MISLEADING' ? 'text-accent' : 'text-textMuted'
                   )}>
                     Verdict: {result.verdict}
                   </span>
@@ -226,7 +226,7 @@ const SocialXRayView = () => {
               </div>
 
               <div className="p-6 space-y-6">
-                
+
                 {/* Extracted Claim */}
                 <div>
                   <h4 className="text-xs uppercase tracking-wider text-textMuted font-semibold mb-2">Extracted Claim (Translated to English)</h4>
@@ -256,26 +256,26 @@ const SocialXRayView = () => {
                 {/* Scores & Bias */}
                 <div className="grid grid-cols-3 gap-4">
                   <div className="bg-surface border border-border p-4 rounded-lg text-center">
-                     <h4 className="text-xs uppercase tracking-wider text-textMuted font-semibold mb-1">Truth Probability</h4>
-                     <div className="text-3xl font-black text-textMain">
-                       {result.truth_probability ?? (result.verdict === 'TRUE' ? 100 : result.verdict === 'FALSE' ? 0 : 50)}<span className="text-sm text-textMuted font-normal">%</span>
-                     </div>
+                    <h4 className="text-xs uppercase tracking-wider text-textMuted font-semibold mb-1">Truth Probability</h4>
+                    <div className="text-3xl font-black text-textMain">
+                      {result.truth_probability ?? (result.verdict === 'TRUE' ? 100 : result.verdict === 'FALSE' ? 0 : 50)}<span className="text-sm text-textMuted font-normal">%</span>
+                    </div>
                   </div>
                   <div className="bg-surface border border-border p-4 rounded-lg text-center">
-                     <h4 className="text-xs uppercase tracking-wider text-textMuted font-semibold mb-1">Integrity Score</h4>
-                     <div className="text-3xl font-black text-textMain">{result.integrity_score}<span className="text-sm text-textMuted font-normal">/100</span></div>
+                    <h4 className="text-xs uppercase tracking-wider text-textMuted font-semibold mb-1">Integrity Score</h4>
+                    <div className="text-3xl font-black text-textMain">{result.integrity_score}<span className="text-sm text-textMuted font-normal">/100</span></div>
                   </div>
                   <div className="bg-surface border border-border p-4 rounded-lg text-center">
-                     <h4 className="text-xs uppercase tracking-wider text-textMuted font-semibold mb-1">Bias Rating</h4>
-                     <div className={cn(
-                        "text-lg font-bold mt-2",
-                        result.bias_rating === 'Neutral' ? 'text-success' : 
-                        result.bias_rating === 'Extreme' ? 'text-danger' : 
-                        result.bias_rating === 'Right-Leaning' ? 'text-info' : 
-                        result.bias_rating === 'Left-Leaning' ? 'text-primary' : 'text-textMain'
-                     )}>
-                       {result.bias_rating}
-                     </div>
+                    <h4 className="text-xs uppercase tracking-wider text-textMuted font-semibold mb-1">Bias Rating</h4>
+                    <div className={cn(
+                      "text-lg font-bold mt-2",
+                      result.bias_rating === 'Neutral' ? 'text-success' :
+                        result.bias_rating === 'Extreme' ? 'text-danger' :
+                          result.bias_rating === 'Right-Leaning' ? 'text-info' :
+                            result.bias_rating === 'Left-Leaning' ? 'text-primary' : 'text-textMain'
+                    )}>
+                      {result.bias_rating}
+                    </div>
                   </div>
                 </div>
 
@@ -293,14 +293,14 @@ const SocialXRayView = () => {
                     </div>
                   </div>
                 )}
-                
+
                 {/* Velocity & Cascade Engine */}
                 {result.velocity_metrics && (
                   <div className="border-t border-white/10 pt-6 space-y-6">
                     <h3 className="font-bold text-lg text-white flex items-center gap-2">
                       <Activity className="w-5 h-5 text-primary" /> Bias Spread Velocity
                     </h3>
-                    
+
                     {/* Velocity Key Metrics */}
                     <div className="grid grid-cols-3 gap-4">
                       <div className="bg-white/5 border border-white/10 rounded-xl p-4 flex flex-col items-center justify-center text-center">
@@ -330,7 +330,7 @@ const SocialXRayView = () => {
                               <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.1)" />
                               <XAxis dataKey="hour" stroke="#a1a1aa" fontSize={10} tickMargin={10} />
                               <YAxis stroke="#a1a1aa" fontSize={10} tickFormatter={(value) => `${value / 1000}k`} />
-                              <RechartsTooltip 
+                              <RechartsTooltip
                                 contentStyle={{ backgroundColor: '#18181b', borderColor: 'rgba(255,255,255,0.1)', borderRadius: '8px' }}
                                 itemStyle={{ fontSize: '12px', fontWeight: 'bold' }}
                               />
@@ -370,16 +370,16 @@ const SocialXRayView = () => {
                     )}
                   </div>
                 )}
-                
+
               </div>
-              
+
               {/* Footer */}
               <div className="p-4 bg-background border-t border-border flex justify-between items-center">
-                 <div className="flex items-center gap-2 text-textMuted text-xs">
-                   <ShieldCheck className="w-4 h-4 text-success" />
-                   Verified by Gemini Vision
-                 </div>
-                 <button 
+                <div className="flex items-center gap-2 text-textMuted text-xs">
+                  <ShieldCheck className="w-4 h-4 text-success" />
+                  Verified by Gemini Vision
+                </div>
+                <button
                   onClick={() => {
                     const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(result, null, 2));
                     const downloadAnchorNode = document.createElement('a');
@@ -390,9 +390,9 @@ const SocialXRayView = () => {
                     downloadAnchorNode.remove();
                   }}
                   className="flex items-center gap-2 text-xs font-semibold text-primary hover:text-primary/80 transition-colors"
-                 >
-                   <Download className="w-3 h-3" /> Save Audit Report
-                 </button>
+                >
+                  <Download className="w-3 h-3" /> Save Audit Report
+                </button>
               </div>
 
               <CommunityNotes url={textInput || (file ? `screenshot_${file.name}` : 'unknown_social_post')} />

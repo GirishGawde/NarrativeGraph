@@ -30,9 +30,9 @@ const LexiconXRayView = ({ initialUrl }) => {
     setLoading(true);
     setError(null);
     setAnalysis(null);
-    
+
     try {
-      const res = await fetch('http://localhost:8000/api/analyze-url', {
+      const res = await fetch('https://narrativegraph-api.onrender.com/api/analyze-url', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ url: targetUrl })
@@ -66,12 +66,12 @@ const LexiconXRayView = ({ initialUrl }) => {
       <div className="glass-panel p-6">
         <h2 className="text-xl font-bold mb-2">Fact & Bias Check</h2>
         <p className="text-textMuted mb-6">Enter an article URL to detect manipulative prose, emotional framing, and entity targeting.</p>
-        
+
         <form onSubmit={handleAnalyze} className="flex gap-4">
           <div className="relative flex-1">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-textMuted w-5 h-5" />
-            <input 
-              type="url" 
+            <input
+              type="url"
               value={url}
               onChange={(e) => setUrl(e.target.value)}
               placeholder="https://news.example.com/article..."
@@ -79,8 +79,8 @@ const LexiconXRayView = ({ initialUrl }) => {
               required
             />
           </div>
-          <button 
-            type="submit" 
+          <button
+            type="submit"
             disabled={loading}
             className="bg-primary hover:bg-primary/90 text-white px-6 py-3 rounded-lg font-medium transition-colors flex items-center gap-2 disabled:opacity-70"
           >
@@ -142,7 +142,7 @@ const LexiconXRayView = ({ initialUrl }) => {
                         Mock Data (Fallback)
                       </span>
                     )}
-                    <button 
+                    <button
                       onClick={() => {
                         const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(analysis, null, 2));
                         const downloadAnchorNode = document.createElement('a');
@@ -158,7 +158,7 @@ const LexiconXRayView = ({ initialUrl }) => {
                     </button>
                   </div>
                 </div>
-                
+
                 {/* Circular Gauge */}
                 <div className="flex flex-col items-center">
                   <div className="relative w-16 h-16 flex items-center justify-center rounded-full border-4 border-white/5 mb-1 bg-surface shadow-inner">
@@ -177,11 +177,11 @@ const LexiconXRayView = ({ initialUrl }) => {
 
               <div className="space-y-3 leading-relaxed text-sm">
                 <h4 className="text-xs uppercase tracking-wider text-textMuted font-bold mb-3 flex items-center gap-2">
-                   <Search className="w-4 h-4 text-primary" /> X-Ray Analysis
+                  <Search className="w-4 h-4 text-primary" /> X-Ray Analysis
                 </h4>
                 {analysis.sentences.map((s, i) => (
-                  <span 
-                    key={i} 
+                  <span
+                    key={i}
                     className={cn(
                       "inline-block rounded px-1.5 py-0.5 mx-0.5 border cursor-help hover:scale-[1.02] transition-transform relative group",
                       getSentimentColor(s.sentiment),
@@ -214,17 +214,17 @@ const LexiconXRayView = ({ initialUrl }) => {
                 ))}
               </div>
             </div>
-            
+
             <CommunityNotes url={url} />
           </div>
 
           {/* Right Pane: AI Neutralized and Metadata */}
           <div className="flex-1 flex flex-col gap-6">
             <ArticleNeutralizer articleText={analysis.sentences.map(s => s.text).join(' ')} />
-            
+
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <OwnershipCard />
-              
+
               <div className="glass-panel p-6">
                 <h4 className="font-semibold text-lg flex items-center gap-2 mb-4 text-textMain">
                   <AlertTriangle className="text-accent w-5 h-5" /> Targeted Entities

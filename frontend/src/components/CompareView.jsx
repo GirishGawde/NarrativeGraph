@@ -16,10 +16,10 @@ const CompareView = () => {
   const handleCompare = async (e) => {
     e.preventDefault();
     if (!topic || !outletA || !outletB) return;
-    
+
     setLoading(true);
     try {
-      const res = await fetch('http://localhost:8000/api/compare-outlets', {
+      const res = await fetch('https://narrativegraph-api.onrender.com/api/compare-outlets', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ outlet_a: outletA, outlet_b: outletB, topic })
@@ -71,8 +71,8 @@ const CompareView = () => {
             <label className="block text-xs font-semibold text-textMuted uppercase mb-1">Topic</label>
             <div className="relative">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-textMuted w-4 h-4" />
-              <input 
-                type="text" 
+              <input
+                type="text"
                 value={topic}
                 onChange={(e) => setTopic(e.target.value)}
                 placeholder="e.g. Election 2026"
@@ -81,11 +81,11 @@ const CompareView = () => {
               />
             </div>
           </div>
-          
+
           <div className="flex-1 w-full">
             <label className="block text-xs font-semibold text-textMuted uppercase mb-1">Outlet A</label>
-            <select 
-              value={outletA} 
+            <select
+              value={outletA}
               onChange={(e) => setOutletA(e.target.value)}
               className="w-full bg-background border border-border text-textMain rounded-lg py-2.5 px-4 focus:border-primary focus:ring-1 focus:ring-primary"
               required
@@ -99,8 +99,8 @@ const CompareView = () => {
 
           <div className="flex-1 w-full">
             <label className="block text-xs font-semibold text-textMuted uppercase mb-1">Outlet B</label>
-            <select 
-              value={outletB} 
+            <select
+              value={outletB}
               onChange={(e) => setOutletB(e.target.value)}
               className="w-full bg-background border border-border text-textMain rounded-lg py-2.5 px-4 focus:border-primary focus:ring-1 focus:ring-primary"
               required
@@ -110,8 +110,8 @@ const CompareView = () => {
             </select>
           </div>
 
-          <button 
-            type="submit" 
+          <button
+            type="submit"
             disabled={loading}
             className="bg-primary hover:bg-primary/90 text-white px-6 py-2.5 rounded-lg font-medium transition-colors flex items-center gap-2 disabled:opacity-70 w-full md:w-auto"
           >
@@ -122,7 +122,7 @@ const CompareView = () => {
 
       {comparison && (
         <div className="space-y-6 animate-in slide-in-from-bottom-4 duration-500">
-          
+
           {/* Asymmetry Highlight */}
           <div className="bg-danger/10 border border-danger/20 p-4 rounded-xl flex items-center justify-between">
             <div className="flex items-center gap-3">
@@ -135,11 +135,11 @@ const CompareView = () => {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            
+
             {/* Outlet A */}
             <div className="glass-panel p-6 border-t-4 border-t-success">
               <h3 className="text-2xl font-bold mb-4">{comparison.outlet_a.name}</h3>
-              
+
               <div className="mb-6">
                 <div className="flex justify-between text-sm mb-1 text-textMuted">
                   <span>Coverage Volume</span>
@@ -174,7 +174,7 @@ const CompareView = () => {
             {/* Outlet B */}
             <div className="glass-panel p-6 border-t-4 border-t-danger">
               <h3 className="text-2xl font-bold mb-4">{comparison.outlet_b.name}</h3>
-              
+
               <div className="mb-6">
                 <div className="flex justify-between text-sm mb-1 text-textMuted">
                   <span>Coverage Volume</span>

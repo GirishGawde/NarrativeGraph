@@ -21,7 +21,7 @@ const CommunityNotes = ({ url }) => {
 
   const fetchNotes = async () => {
     try {
-      const res = await fetch(`http://localhost:8000/api/community-notes?url=${encodeURIComponent(url)}`);
+      const res = await fetch(`https://narrativegraph-api.onrender.com/api/community-notes?url=${encodeURIComponent(url)}`);
       if (res.ok) {
         const data = await res.json();
         setNotes(data || []);
@@ -37,7 +37,7 @@ const CommunityNotes = ({ url }) => {
 
     setLoading(true);
     try {
-      const res = await fetch('http://localhost:8000/api/community-notes', {
+      const res = await fetch('https://narrativegraph-api.onrender.com/api/community-notes', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ article_url: url, note_text: newNote })
@@ -62,7 +62,7 @@ const CommunityNotes = ({ url }) => {
 
   const handleVote = async (noteId, action) => {
     try {
-      const res = await fetch(`http://localhost:8000/api/community-notes/${noteId}/vote?action=${action}`, {
+      const res = await fetch(`https://narrativegraph-api.onrender.com/api/community-notes/${noteId}/vote?action=${action}`, {
         method: 'POST'
       });
       if (res.ok) {
@@ -92,7 +92,7 @@ const CommunityNotes = ({ url }) => {
       <div className="space-y-4 mb-6">
         {notes.length === 0 ? (
           <div className="text-center p-6 bg-white/5 border border-white/10 rounded-xl text-textMuted text-sm">
-             No community notes yet. Be the first to add context!
+            No community notes yet. Be the first to add context!
           </div>
         ) : (
           notes.map(note => (
@@ -138,8 +138,8 @@ const CommunityNotes = ({ url }) => {
           className="w-full h-24 bg-black/20 border border-white/10 rounded-lg py-3 px-4 text-white text-sm focus:outline-none focus:border-primary/50 resize-none mb-4 transition-colors"
         ></textarea>
         <div className="flex justify-end">
-          <button 
-            type="submit" 
+          <button
+            type="submit"
             disabled={loading || !newNote.trim() || submitted}
             className={cn(
               "px-4 py-2 rounded font-semibold text-sm transition-colors disabled:opacity-50",

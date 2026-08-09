@@ -29,19 +29,19 @@ function App() {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const coverageRes = await fetch('http://localhost:8000/api/coverage-matrix');
+        const coverageRes = await fetch('https://narrativegraph-api.onrender.com/api/coverage-matrix');
         if (coverageRes.ok) {
           const coverage = await coverageRes.json();
           setCoverageData(coverage);
         }
 
-        const leaderboardRes = await fetch('http://localhost:8000/api/leaderboard');
+        const leaderboardRes = await fetch('https://narrativegraph-api.onrender.com/api/leaderboard');
         if (leaderboardRes.ok) {
           const lbData = await leaderboardRes.json();
           setLeaderboard(Array.isArray(lbData) ? lbData : []);
         }
 
-        const trendRes = await fetch('http://localhost:8000/api/trending-topics');
+        const trendRes = await fetch('https://narrativegraph-api.onrender.com/api/trending-topics');
         if (trendRes.ok) {
           const trendData = await trendRes.json();
           setTrending(Array.isArray(trendData) ? trendData : []);
@@ -62,13 +62,13 @@ function App() {
           border: '1px solid rgba(255,255,255,0.1)'
         }
       }} />
-      <Sidebar 
-        activeTab={activeTab} 
-        setActiveTab={setActiveTab} 
+      <Sidebar
+        activeTab={activeTab}
+        setActiveTab={setActiveTab}
       />
 
       <div className="flex-1 flex flex-col min-w-0">
-        <Header 
+        <Header
           onQuickAnalyze={handleQuickAnalyze}
           trending={trending}
         />
