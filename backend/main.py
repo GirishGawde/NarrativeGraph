@@ -56,10 +56,16 @@ class AnalysisResponse(BaseModel):
     top_entities: Dict[str, int]
     is_mock: bool = False
 
+from newspaper import Article, Config
+
 @app.post("/api/analyze-url", response_model=AnalysisResponse)
 async def analyze_url(req: AnalyzeRequest):
     try:
-        article = Article(req.url)
+        config = Config()
+        config.browser_user_agent = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36'
+        config.request_timeout = 15
+        
+        article = Article(req.url, config=config)
         article.download()
         article.parse()
         text = article.text
