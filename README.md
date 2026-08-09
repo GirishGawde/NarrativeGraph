@@ -1,5 +1,7 @@
 # NarrativeGraph — Asymmetric Media & Bias Discourse Auditor
 
+🌐 **Live Demo:** [narrative-graph-teal.vercel.app](narrative-graph-teal.vercel.app)
+
 ## 📌 Description
 **NarrativeGraph** is a cutting-edge, AI-powered platform designed to audit and quantify media bias, toxic language, and asymmetrical narrative framing across digital news and social media. Using advanced Large Language Models (Google Gemini) and Multimodal AI, NarrativeGraph allows researchers, journalists, and everyday consumers to objectively measure the integrity of the media they consume.
 
