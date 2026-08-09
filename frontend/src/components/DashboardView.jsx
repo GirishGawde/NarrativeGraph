@@ -126,9 +126,9 @@ const DashboardView = ({ leaderboard = [] }) => {
             {leaderboard && leaderboard.length > 0 ? (
               <ul className="divide-y divide-white/5">
                 {leaderboard.map((item, idx) => (
-                  <li key={item.id || idx} className="p-4 hover:bg-white/5 transition-colors flex items-center justify-between">
+                  <li key={item.id || idx} className="p-4 hover:bg-white/5 transition-colors flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-0 justify-between">
                     <OutletLogo domain={item.domain} name={item.name} />
-                    <div className="flex items-center gap-6">
+                    <div className="flex items-center justify-between sm:justify-end gap-4 md:gap-6 w-full sm:w-auto border-t border-white/5 sm:border-0 pt-3 sm:pt-0">
                       <div className="text-right">
                         <div className="text-xs text-textMuted uppercase tracking-wider font-semibold mb-1">Integrity</div>
                         <div className={`font-bold ${item.integrity_score > 80 ? 'text-success' : item.integrity_score > 50 ? 'text-accent' : 'text-danger'}`}>

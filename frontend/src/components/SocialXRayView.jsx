@@ -133,12 +133,12 @@ const SocialXRayView = () => {
                           }
                         }
                       }}
-                      className="flex flex-col items-center justify-center w-full h-48 border-2 border-dashed border-white/10 rounded-xl cursor-pointer bg-surface hover:border-primary/50 hover:bg-white/5 transition-all group"
+                      className="flex flex-col items-center justify-center w-full min-h-[12rem] p-6 md:p-12 border-2 border-dashed border-white/10 rounded-xl cursor-pointer bg-surface hover:border-primary/50 hover:bg-white/5 transition-all group"
                     >
-                      <div className="flex flex-col items-center justify-center pt-5 pb-6">
+                      <div className="flex flex-col items-center justify-center">
                         <UploadCloud className="w-12 h-12 mb-4 text-textMuted group-hover:text-primary transition-colors" />
-                        <p className="mb-2 text-sm text-textMain"><span className="font-semibold text-primary">Click to upload</span> or drag and drop</p>
-                        <p className="text-xs text-textMuted font-medium tracking-wide uppercase">PNG, JPG, WEBP (Max 5MB)</p>
+                        <p className="mb-2 text-sm text-textMain text-center"><span className="font-semibold text-primary">Click to upload</span> or drag and drop</p>
+                        <p className="text-xs text-textMuted font-medium tracking-wide uppercase text-center">PNG, JPG, WEBP (Max 5MB)</p>
                       </div>
                       <input type="file" className="hidden" accept="image/png, image/jpeg, image/webp" onChange={(e) => {
                         handleFileChange(e);
@@ -146,8 +146,8 @@ const SocialXRayView = () => {
                       }} />
                     </label>
                   ) : (
-                    <div className="relative rounded-xl overflow-hidden border border-white/10 group bg-black/40 flex justify-center items-center h-48 backdrop-blur-md">
-                      <img src={preview} alt="Upload preview" className="max-h-full object-contain" />
+                    <div className="relative rounded-xl overflow-hidden border border-white/10 group bg-black/40 flex justify-center items-center min-h-[12rem] backdrop-blur-md p-4">
+                      <img src={preview} alt="Upload preview" className="max-w-full h-auto max-h-64 object-contain" />
                       <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center backdrop-blur-sm">
                         <button type="button" onClick={() => {
                           clearFile();
@@ -254,7 +254,7 @@ const SocialXRayView = () => {
                 </div>
 
                 {/* Scores & Bias */}
-                <div className="grid grid-cols-3 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                   <div className="bg-surface border border-border p-4 rounded-lg text-center">
                     <h4 className="text-xs uppercase tracking-wider text-textMuted font-semibold mb-1">Truth Probability</h4>
                     <div className="text-3xl font-black text-textMain">
@@ -302,7 +302,7 @@ const SocialXRayView = () => {
                     </h3>
 
                     {/* Velocity Key Metrics */}
-                    <div className="grid grid-cols-3 gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                       <div className="bg-white/5 border border-white/10 rounded-xl p-4 flex flex-col items-center justify-center text-center">
                         <TrendingUp className="w-6 h-6 text-danger mb-2" />
                         <div className="text-sm font-bold text-white mb-1">{result.velocity_metrics.amplification_factor}</div>

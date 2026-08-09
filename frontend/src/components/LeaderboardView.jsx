@@ -43,7 +43,7 @@ const LeaderboardView = ({ leaderboard }) => {
           <div className="flex flex-col sm:flex-row items-center gap-3 w-full md:w-auto">
             
             {/* Filter Chips */}
-            <div className="flex bg-surface p-1 rounded-lg border border-border">
+            <div className="flex flex-wrap bg-surface p-1 rounded-lg border border-border">
               {['All', 'High Integrity', 'High Bias'].map(mode => (
                 <button
                   key={mode}
@@ -59,7 +59,7 @@ const LeaderboardView = ({ leaderboard }) => {
               ))}
             </div>
 
-            <div className="relative w-full sm:w-64">
+            <div className="relative w-full sm:w-64 mt-3 sm:mt-0">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-textMuted w-4 h-4" />
               <input 
                 type="text"
@@ -78,8 +78,8 @@ const LeaderboardView = ({ leaderboard }) => {
             <p className="text-textMuted">No data available yet. Analyze an article first.</p>
           </div>
         ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse">
+          <div className="w-full overflow-x-auto pb-4">
+            <table className="w-full text-left border-collapse min-w-[800px]">
               <thead>
                 <tr className="border-b border-border text-textMuted text-xs tracking-wider uppercase">
                   <th className="py-4 px-4 font-semibold">Rank</th>

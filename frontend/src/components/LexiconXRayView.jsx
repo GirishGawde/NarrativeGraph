@@ -67,7 +67,7 @@ const LexiconXRayView = ({ initialUrl }) => {
         <h2 className="text-xl font-bold mb-2">Fact & Bias Check</h2>
         <p className="text-textMuted mb-6">Enter an article URL to detect manipulative prose, emotional framing, and entity targeting.</p>
 
-        <form onSubmit={handleAnalyze} className="flex gap-4">
+        <form onSubmit={handleAnalyze} className="flex flex-col sm:flex-row gap-4">
           <div className="relative flex-1">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-textMuted w-5 h-5" />
             <input
@@ -130,8 +130,8 @@ const LexiconXRayView = ({ initialUrl }) => {
           {/* Left Pane: Raw Scraped Article */}
           <div className="flex-1 min-w-[50%] flex flex-col gap-6">
             <div className="glass-panel p-6 flex-1">
-              <div className="mb-6 flex justify-between items-start">
-                <div>
+              <div className="mb-6 flex flex-col sm:flex-row justify-between items-start gap-4 sm:gap-0">
+                <div className="w-full sm:w-auto">
                   <h3 className="text-2xl font-bold mb-2 text-textMain">{analysis.title}</h3>
                   <p className="text-sm text-textMuted mb-2">
                     By {analysis.authors.length > 0 ? analysis.authors.join(', ') : 'Unknown'} • {analysis.publish_date || 'Unknown Date'}
@@ -160,7 +160,7 @@ const LexiconXRayView = ({ initialUrl }) => {
                 </div>
 
                 {/* Circular Gauge */}
-                <div className="flex flex-col items-center">
+                <div className="flex flex-col items-center self-start sm:self-auto shrink-0">
                   <div className="relative w-16 h-16 flex items-center justify-center rounded-full border-4 border-white/5 mb-1 bg-surface shadow-inner">
                     <svg className="absolute inset-0 w-full h-full transform -rotate-90">
                       <circle cx="30" cy="30" r="28" fill="none" stroke="currentColor" strokeWidth="4" className="text-white/5" />

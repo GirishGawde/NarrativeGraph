@@ -21,7 +21,7 @@
   .dark {
     --color-background: 9 9 11;
     --color-surface: 24 24 27;
-    --color-border: 255 255 255;
+    --color-border: 39 39 42; /* zinc-800 */
     --color-primary: 99 102 241;
     --color-accent: 147 51 234;
     --color-danger: 244 63 94;
@@ -40,7 +40,7 @@
 
 @layer utilities {
   .glass-panel {
-    @apply bg-surface/60 rounded-xl border border-border/20 backdrop-blur-xl;
+    @apply bg-surface/60 rounded-xl border border-border backdrop-blur-xl;
     box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.1);
   }
 
