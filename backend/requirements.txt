@@ -10,3 +10,4 @@ google-generativeai
 python-dotenv
 python-multipart
 pillow
+lxml_html_clean
