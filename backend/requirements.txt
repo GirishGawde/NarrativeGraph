@@ -1,0 +1,12 @@
+fastapi
+uvicorn
+newspaper3k
+beautifulsoup4
+requests
+textblob
+pydantic
+supabase
+google-generativeai
+python-dotenv
+python-multipart
+pillow
