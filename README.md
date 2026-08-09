@@ -1,14 +1,12 @@
 # NarrativeGraph — Asymmetric Media & Bias Discourse Auditor
 
-![NarrativeGraph Logo placeholder](https://via.placeholder.com/1200x400/09090b/6366f1?text=NarrativeGraph)
-
 ## 📌 Description
 **NarrativeGraph** is a cutting-edge, AI-powered platform designed to audit and quantify media bias, toxic language, and asymmetrical narrative framing across digital news and social media. Using advanced Large Language Models (Google Gemini) and Multimodal AI, NarrativeGraph allows researchers, journalists, and everyday consumers to objectively measure the integrity of the media they consume.
 
 ## ⚠️ The Problem Statement
 In the modern digital age, misinformation, emotional manipulation, and subtle narrative framing (such as omission or asymmetrical coverage) dictate public opinion. Traditional fact-checking is manual, slow, and struggles to quantify subjective bias or analyze multimodal formats (like viral image screenshots on social media). The spread of biased, framed narratives often vastly outpaces neutral, objective reporting.
 
-## 💡 Our Solution
+## 💡 Solution
 NarrativeGraph automates the detection of subjective framing, loaded lexicon, and coverage asymmetry. By generating a quantifiable **Media Integrity Score (0-100)**, the platform shifts the paradigm from "Is this true?" to *"How is this manipulating me?"* It features specialized engines for analyzing both long-form news articles and viral social media posts, mapping out how fast biased claims cascade across different platforms.
 
 ---
